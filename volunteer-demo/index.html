@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="./style.css" rel="stylesheet">
+    <title>志工時數系統（展示版）</title>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="page-header-inner">
+        <div class="page-header-brand">
+          <span class="brand-assoc">展示版・資料皆為虛構</span>
+        </div>
+        <h1>志工時數系統</h1>
+        <p>志工服務資料登錄、檢查，並可複製貼到官方匯入系統的小工具。<br>可以自由操作，請勿輸入真實個資，重新整理就會還原。</p>
+      </div>
+      <!-- 波浪分隔線 -->
+      <svg aria-hidden="true" class="page-header-wave" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 36" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,36 C240,0 480,30 720,16 C960,2 1200,28 1440,14 L1440,36 Z" fill="#F7F9F8"></path>
+      </svg>
+    </header>
+
+    <main class="container">
+      <div id="appSection">
+
+        <!-- 志工名單設定 -->
+        <section class="card">
+          <h2>志工名單設定</h2>
+          <p class="section-desc">先建立志工的姓名與身分證字號，之後登錄服務時就可以直接選擇。</p>
+          <p aria-live="polite" class="status-message info hidden" id="volunteerFormStatus"></p>
+          <form class="form-grid" id="volunteer-form">
+            <div class="field-group">
+              <label for="volunteerName">姓名</label>
+              <input id="volunteerName" placeholder="請輸入志工姓名" type="text">
+            </div>
+            <div class="field-group">
+              <label for="volunteerId">身分證字號</label>
+              <input id="volunteerId" placeholder="請輸入志工身分證字號" type="text">
+              <p class="error-message" id="volunteerIdError"></p>
+            </div>
+            <div class="field-group full-width">
+              <div class="form-actions">
+                <button class="btn primary" id="volunteerSubmitBtn" type="submit">新增志工</button>
+                <button class="btn secondary hidden" id="cancelVolunteerEditBtn" type="button">取消修改</button>
+              </div>
+            </div>
+          </form>
+          <div class="volunteer-list">
+            <h3>已建立志工</h3>
+            <ul id="volunteerList"></ul>
+          </div>
+        </section>
+
+        <!-- 志工預設服務項目管理 -->
+        <section class="card">
+          <h2>志工預設服務項目管理</h2>
+          <p class="section-desc">設定每位志工固定負責的服務項目與服務內容。之後新增服務紀錄時，選擇志工後會自動帶出這些項目。</p>
+          <p aria-live="polite" class="status-message info hidden" id="volunteerServicesCurrentEditingMessage"></p>
+          <p aria-live="polite" class="status-message success hidden" id="volunteerServicesMessage"></p>
+          <p aria-live="polite" class="status-message error hidden" id="volunteerServicesError"></p>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="serviceManagerVolunteerSelect">選擇志工</label>
+              <select id="serviceManagerVolunteerSelect">
+                <option value="">請選擇志工</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label></label>
+              <button class="btn secondary" id="loadVolunteerServicesBtn" type="button">查詢服務項目內容</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>服務項目代碼</th>
+                  <th>服務內容代碼</th>
+                  <th>排序</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="volunteerServicesTableBody">
+                <tr>
+                  <td colspan="4">請先選擇志工並載入服務項目</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="records-actions">
+            <button class="btn secondary" id="addVolunteerServiceRowBtn" type="button">新增一列</button>
+            <button class="btn primary" id="saveVolunteerServicesBtn" type="button">儲存這位志工的服務項目</button>
+            <button class="btn secondary hidden" id="cancelVolunteerServicesEditBtn" type="button">取消編輯服務項目</button>
+          </div>
+        </section>
+
+        <!-- 新增服務紀錄 -->
+        <section class="card">
+          <h2>新增服務紀錄</h2>
+          <p class="section-desc">選擇志工後，系統會自動帶出這位志工的預設服務項目。請在多列表格中填寫日期、時數、人數與費用。</p>
+          <form class="form-grid" id="record-form">
+            <div class="field-group">
+              <label for="recordVolunteerName">志工姓名</label>
+              <select id="recordVolunteerName">
+                <option value="">請選擇志工</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="recordVolunteerId">身分證字號</label>
+              <input id="recordVolunteerId" placeholder="選擇志工後自動帶入" readonly type="text">
+            </div>
+            <div class="field-group full-width">
+              <div class="table-wrapper" id="recordServiceDraftWrapper" style="margin-top: 1rem;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>服務項目</th>
+                      <th>服務內容</th>
+                      <th>服務日期起</th>
+                      <th>服務日期迄</th>
+                      <th>小時</th>
+                      <th>分鐘</th>
+                      <th>人數</th>
+                      <th>人次</th>
+                      <th>交通費</th>
+                      <th>誤餐費</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recordServiceDraftTableBody">
+                    <tr>
+                      <td colspan="10">選擇志工後，會顯示本次要新增的服務項目</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="field-group full-width">
+              <button class="btn primary" id="recordSubmitBtn" type="submit">新增服務紀錄</button>
+            </div>
+          </form>
+          <p aria-live="polite" class="status-message error hidden" id="recordError"></p>
+        </section>
+
+        <!-- 多人批次新增服務紀錄 -->
+        <section class="card">
+          <div class="records-header">
+            <div>
+              <h2>多人批次新增服務紀錄</h2>
+              <p class="section-desc">節日、廟會或大型活動才需要使用。平常先收起來，需要時再展開，勾選多位志工後可先建立預覽表，再逐位調整時數與費用。</p>
+            </div>
+            <div class="records-actions">
+              <button class="btn secondary" id="batchToggleBtn" type="button">開啟多人批次新增</button>
+            </div>
+          </div>
+          <div class="hidden" id="batchPanel" style="margin-top: 1rem;">
+            <form class="form-grid" id="batch-form">
+              <div class="field-group">
+                <label for="batchStartDate">服務日期起</label>
+                <input id="batchStartDate" type="date">
+              </div>
+              <div class="field-group">
+                <label for="batchEndDate">服務日期迄</label>
+                <input id="batchEndDate" type="date">
+              </div>
+              <div class="field-group">
+                <label for="batchServiceItemSelect">服務項目</label>
+                <select id="batchServiceItemSelect">
+                  <option value="">請選擇服務項目</option>
+                </select>
+              </div>
+              
+              <div class="field-group">
+                <label for="batchServiceContentSelect">服務內容</label>
+                <select id="batchServiceContentSelect">
+                  <option value="">請先選擇服務項目</option>
+                </select>
+              </div>
+              <div class="field-group full-width">
+                <label for="batchRemark">批次備註</label>
+                <input
+                  id="batchRemark"
+                  type="text"
+                  placeholder="例如：上午場、下午場、活動前場佈、活動後撤場"
+                >
+                <p class="section-desc">這段備註會套用到這批新增的每一筆服務紀錄，並會一起放進官方備註欄。</p>
+              </div>
+              <div class="field-group full-width">
+                <label>預設服務時數與人數</label>
+                <div class="inline-fields">
+                  <div class="inline-field-group">
+                    <span>小時</span>
+                    <input id="batchHours" min="0" placeholder="小時" step="1" type="number">
+                  </div>
+                  <div class="inline-field-group">
+                    <span>分鐘</span>
+                    <input id="batchMinutes" max="59" min="0" placeholder="分鐘" step="1" type="number">
+                  </div>
+                  <div class="inline-field-group">
+                    <span>人數</span>
+                    <input id="batchClientCount" min="0" placeholder="人數" step="1" type="number" value="0">
+                  </div>
+                  <div class="inline-field-group">
+                    <span>交通費</span>
+                    <input id="batchTrafficFee" min="0" step="1" type="number" value="0">
+                  </div>
+                  <div class="inline-field-group">
+                    <span>誤餐費</span>
+                    <input id="batchMealFee" min="0" step="1" type="number" value="0">
+                  </div>
+                </div>
+              </div>
+              <div class="field-group full-width">
+                <label>勾選參與志工</label>
+                <div class="records-actions" style="justify-content:flex-start; margin-bottom:0.6rem;">
+                  <label style="display:flex; align-items:center; gap:0.4rem;">
+                    <input id="batchSelectAll" type="checkbox">
+                    全選
+                  </label>
+                  <button class="btn btn-small btn-secondary" id="batchClearSelectedBtn" type="button">清除選取</button>
+                </div>
+                <div class="volunteer-list" id="batchVolunteerChecklist" style="max-height: 220px; overflow:auto; border:1px solid #C8CEC9; border-radius:10px; padding:0.8rem;">
+                  尚未建立志工名單
+                </div>
+              </div>
+              <div class="field-group full-width">
+                <div class="records-actions" style="justify-content:flex-start;">
+                  <button class="btn secondary" id="batchBuildPreviewBtn" type="button">建立預覽表</button>
+                  <button class="btn secondary" id="batchClearDraftBtn" type="button">清空批次草稿</button>
+                </div>
+              </div>
+              <div class="field-group full-width">
+                <div class="table-wrapper" id="batchPreviewWrapper" style="margin-top: 1rem;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>姓名</th>
+                        <th>身分證</th>
+                        <th>服務日期起</th>
+                        <th>服務日期迄</th>
+                        <th>小時</th>
+                        <th>分鐘</th>
+                        <th>人數</th>
+                        <th>人次</th>
+                        <th>交通費</th>
+                        <th>誤餐費</th>
+                        <th>備註</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="batchPreviewTableBody">
+                      <tr>
+                        <td colspan="12">勾選志工並建立預覽表後，會在這裡逐位調整。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="field-group full-width">
+                <button class="btn primary" id="batchSubmitBtn" type="submit">新增到服務紀錄</button>
+              </div>
+            </form>
+            <p aria-live="polite" class="status-message error hidden" id="batchError"></p>
+          </div>
+        </section>
+
+        <!-- 目前服務紀錄 -->
+        <section class="card">
+          <div class="records-header">
+            <div>
+              <h2>目前服務紀錄</h2>
+              <p class="section-desc">「好讀模式」方便檢查資料；切換成「匯入模式」後，可直接複製貼到官方 Excel 匯入範本。</p>
+            </div>
+            <div class="records-actions">
+              <button class="btn primary" id="copyTableBtn">複製表格內容</button>
+              <button class="btn secondary" id="clearRecordsBtn">清空紀錄</button>
+            </div>
+          </div>
+          <div class="records-summary-bar" id="recordsSummaryBar"></div>
+          <div class="display-mode-toggle">
+            <span>表格顯示模式：</span>
+            <label>
+              <input checked name="displayMode" type="radio" value="readable">
+              好讀模式
+            </label>
+            <label>
+              <input name="displayMode" type="radio" value="import">
+              匯入模式（複製貼到官方 Excel）
+            </label>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>姓名</th>
+                  <th>身分證字號</th>
+                  <th>服務日期起</th>
+                  <th>服務日期迄</th>
+                  <th>服務項目</th>
+                  <th>服務內容</th>
+                  <th>服務時數-小時</th>
+                  <th>服務時數-分鐘</th>
+                  <th>受服務人次</th>
+                  <th>交通費</th>
+                  <th>誤餐費</th>
+                  <th>服務區域</th>
+                  <th>備註</th>
+                  <th>匯入動作</th>
+                  <th>序號</th>
+                  <th>國外參與服務人次</th>
+                  <th>國內參與服務人次</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div><!-- /#appSection -->
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mico Portfolio</title>
+    <link rel="stylesheet" href="../css-reset.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./Mico Portfolio.css" />
+  </head>
+  <body data-bs-spy="scroll" data-bs-target="#file-tabs" data-bs-offset="60">
+    <!-- 上方檔案分頁 -->
+    <nav id="file-tabs">
+      <ul class="nav nav-tabs">
+        <li class="nav-item">
+          <a class="nav-link active" href="#about" title="關於我">about.html</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#projects" title="作品集">projects.html</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact" title="聯絡我">contact.html</a>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="about">
+        <h1>Mico</h1>
+        <h2>關於我</h2>
+        <p>
+          我誤打誤撞走進前端課，後來發現自己更喜歡的，是用 AI 打造個人工作流。
+        </p>
+        <p>現在我一邊上課，一邊參加工作坊，把學到的東西用在自己的工作流裡。</p>
+        <p>未來我想做出自己的產品，並在 Threads 和 IG 上分享給更多人。</p>
+
+        <h2 class="mt-5">學習歷程</h2>
+        <ul class="list-group">
+          <li class="list-group-item">上前端課，學習 HTML、CSS 和 Bootstrap</li>
+          <li class="list-group-item">參加工作坊，學習用 AI 打造個人工作流</li>
+          <li class="list-group-item">
+            做出志工時數維護工具，解決自己遇到的麻煩
+          </li>
+        </ul>
+
+        <h2 class="mt-5">技能</h2>
+        <p>
+          <span class="badge tech-tag fs-6">HTML</span>
+          <span class="badge tech-tag fs-6">CSS</span>
+          <span class="badge tech-tag fs-6">GitHub</span>
+        </p>
+      </section>
+
+      <section id="projects">
+        <h2>作品集</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <img
+                src="./images/volunteer-tool.png"
+                class="card-img-top"
+                alt="志工時數系統展示版的畫面，內容為假資料"
+              />
+              <div class="card-body">
+                <h3 class="card-title">志工時數維護工具</h3>
+                <p class="card-text">
+                  登錄志工時數時，原本的系統每點一次就跳到不同分頁，來回切換很麻煩。我把需要的資料整合在同一個頁面，整理好就能直接貼回系統，還會自動計算受服務人次。
+                </p>
+                <p>
+                  <span class="badge tech-tag">Google Sheets</span>
+                  <span class="badge tech-tag">GitHub</span>
+                  <span class="badge tech-tag">Render</span>
+                </p>
+                <p class="card-text">展示版資料皆為虛構。</p>
+                <a
+                  class="btn btn-main"
+                  href="./volunteer-demo/index.html"
+                  target="_blank"
+                  rel="noopener"
+                  >操作展示版</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>聯絡我</h2>
+        <p>歡迎到 Threads 或 IG 找我聊聊。</p>
+        <a
+          class="btn btn-main"
+          href="https://www.threads.net/@你的帳號"
+          target="_blank"
+          rel="noopener"
+          >Threads</a
+        >
+        <a
+          class="btn btn-line"
+          href="https://www.instagram.com/你的帳號/"
+          target="_blank"
+          rel="noopener"
+          >Instagram</a
+        >
+      </section>
+    </main>
+
+    <!-- 底部狀態列 -->
+    <footer class="status-bar">
+      <span>mico-portfolio</span>
+      <span class="ms-auto d-none d-md-inline">UTF-8</span>
+      <span class="d-none d-md-inline">HTML</span>
+      <label class="theme-switch ms-auto ms-md-0">
+        <input id="dark-mode" type="checkbox" />
+        深色模式
+      </label>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

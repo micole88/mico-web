@@ -1,0 +1,198 @@
+/* 淺色主題 */
+:root {
+  --bg-editor: #ffffff;
+  --bg-tabbar: #f0f0f0;
+  --text-main: #000000;
+  --text-muted: #595959;
+  --accent: #a67c7c;
+  --accent-soft: #efe3e1;
+  --tag-text: #4a4543;
+  --bg-status: #8a6060;
+}
+
+/* 深色主題：右下角的「深色模式」有打勾時套用 */
+:root:has(#dark-mode:checked) {
+  --bg-editor: #1f1f1f;
+  --bg-tabbar: #181818;
+  --text-main: #e8e6e3;
+  --text-muted: #a8a4a0;
+  --accent: #c9a0a0;
+  --accent-soft: #4a3b3b;
+  --tag-text: #f0dfdd;
+  --bg-status: #5c4444;
+}
+
+html {
+  scroll-padding-top: 3rem;
+}
+
+body {
+  background-color: var(--bg-editor);
+  color: var(--text-main);
+  font-family: Consolas, "Courier New", "Microsoft JhengHei", monospace;
+}
+
+/* 分頁列 */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg-tabbar);
+}
+
+.nav-tabs {
+  flex-wrap: nowrap; /* 手機上也維持一排 */
+  border-bottom: none;
+}
+
+.nav-tabs .nav-link {
+  margin-bottom: 0;
+  border: none;
+  border-top: 2px solid transparent;
+  border-radius: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--text-main);
+}
+
+.nav-tabs .nav-link.active {
+  background-color: var(--bg-editor);
+  border-top-color: var(--accent);
+  color: var(--text-main);
+}
+
+/* 內容區塊 */
+main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+section {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+section h2 {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--accent);
+}
+
+/* 作品卡片 */
+.card {
+  background-color: var(--bg-editor);
+  border-color: var(--accent-soft);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tech-tag {
+  background-color: var(--accent-soft);
+  color: var(--tag-text);
+}
+
+/* 學習歷程列表 */
+.list-group-item {
+  background-color: var(--bg-editor);
+  border-color: var(--accent-soft);
+  color: var(--text-main);
+}
+
+/* 按鈕 */
+.btn-main {
+  background-color: var(--text-main);
+  color: var(--bg-editor);
+}
+
+.btn-line {
+  border-color: var(--text-main);
+  color: var(--text-main);
+}
+
+.btn-main:hover,
+.btn-line:hover {
+  background-color: var(--bg-status);
+  border-color: var(--bg-status);
+  color: #ffffff;
+}
+
+/* 底部狀態列 */
+.status-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 2rem;
+  padding: 0 1rem;
+  background-color: var(--bg-status);
+  color: #ffffff;
+  font-size: 0.8rem;
+}
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+/* === 響應式：由大到小 === */
+
+/* 超大螢幕：1400px 以上 */
+@media (min-width: 1400px) {
+  main {
+    max-width: 1320px;
+  }
+}
+
+/* 小筆電：1199px 以下 */
+@media (max-width: 1199px) {
+  main {
+    max-width: 960px;
+  }
+}
+
+/* 平板：991px 以下 */
+@media (max-width: 991px) {
+  main {
+    max-width: 720px;
+  }
+}
+
+/* 大手機：767px 以下 */
+@media (max-width: 767px) {
+  main {
+    max-width: 100%;
+  }
+
+  section {
+    padding: 1.5rem;
+  }
+}
+
+/* 手機：575px 以下 */
+@media (max-width: 575px) {
+  .nav-tabs .nav-link {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  section {
+    padding: 1.5rem 1rem;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+  }
+}
