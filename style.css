@@ -1,34 +1,10 @@
-/* 淺色主題 */
-:root {
-  --bg-editor: #ffffff;
-  --bg-tabbar: #f0f0f0;
-  --text-main: #000000;
-  --text-muted: #595959;
-  --accent: #a67c7c;
-  --accent-soft: #efe3e1;
-  --tag-text: #4a4543;
-  --bg-status: #8a6060;
-}
-
-/* 深色主題：右下角的「深色模式」有打勾時套用 */
-:root:has(#dark-mode:checked) {
-  --bg-editor: #1f1f1f;
-  --bg-tabbar: #181818;
-  --text-main: #e8e6e3;
-  --text-muted: #a8a4a0;
-  --accent: #c9a0a0;
-  --accent-soft: #4a3b3b;
-  --tag-text: #f0dfdd;
-  --bg-status: #5c4444;
-}
-
 html {
-  scroll-padding-top: 3rem;
+  scroll-padding-top: 48px;
 }
 
 body {
-  background-color: var(--bg-editor);
-  color: var(--text-main);
+  background-color: #ffffff;
+  color: #000000;
   font-family: Consolas, "Courier New", "Microsoft JhengHei", monospace;
 }
 
@@ -37,7 +13,7 @@ nav {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: var(--bg-tabbar);
+  background-color: #f0f0f0;
 }
 
 .nav-tabs {
@@ -50,76 +26,76 @@ nav {
   border: none;
   border-top: 2px solid transparent;
   border-radius: 0;
-  color: var(--text-muted);
-  font-size: 0.875rem;
+  color: #595959;
+  font-size: 14px;
 }
 
 .nav-tabs .nav-link:hover {
-  color: var(--text-main);
+  color: #000000;
 }
 
 .nav-tabs .nav-link.active {
-  background-color: var(--bg-editor);
-  border-top-color: var(--accent);
-  color: var(--text-main);
+  background-color: #ffffff;
+  border-top: 2px solid #a67c7c;
+  color: #000000;
 }
 
 /* 內容區塊 */
 main {
   max-width: 1140px;
   margin: 0 auto;
-  padding-bottom: 2rem;
+  padding-bottom: 32px;
 }
 
 section {
   min-height: 100vh;
-  padding: 2rem;
+  padding: 32px;
 }
 
 section h2 {
-  padding-left: 0.75rem;
-  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+  border-left: 4px solid #a67c7c;
 }
 
 /* 作品卡片 */
 .card {
-  background-color: var(--bg-editor);
-  border-color: var(--accent-soft);
+  background-color: #ffffff;
+  border-color: #efe3e1;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 20px #cccccc;
 }
 
 .tech-tag {
-  background-color: var(--accent-soft);
-  color: var(--tag-text);
+  background-color: #efe3e1;
+  color: #4a4543;
 }
 
 /* 學習歷程列表 */
 .list-group-item {
-  background-color: var(--bg-editor);
-  border-color: var(--accent-soft);
-  color: var(--text-main);
+  background-color: #ffffff;
+  border-color: #efe3e1;
+  color: #000000;
 }
 
 /* 按鈕 */
 .btn-main {
-  background-color: var(--text-main);
-  color: var(--bg-editor);
+  background-color: #000000;
+  color: #ffffff;
 }
 
 .btn-line {
-  border-color: var(--text-main);
-  color: var(--text-main);
+  border-color: #000000;
+  color: #000000;
 }
 
 .btn-main:hover,
 .btn-line:hover {
-  background-color: var(--bg-status);
-  border-color: var(--bg-status);
+  background-color: #8a6060;
+  border-color: #8a6060;
   color: #ffffff;
 }
 
@@ -132,19 +108,81 @@ section h2 {
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  height: 2rem;
-  padding: 0 1rem;
-  background-color: var(--bg-status);
+  gap: 20px;
+  height: 32px;
+  padding: 0 16px;
+  background-color: #8a6060;
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 13px;
 }
 
-.theme-switch {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
+/* === 深色模式：body 有 dark 這個 class 時套用 === */
+.dark {
+  background-color: #1f1f1f;
+  color: #e8e6e3;
+}
+
+.dark nav {
+  background-color: #181818;
+}
+
+.dark .nav-link {
+  color: #a8a4a0;
+}
+
+.dark .nav-link:hover {
+  color: #e8e6e3;
+}
+
+.dark .nav-link.active {
+  background-color: #1f1f1f;
+  border-top: 2px solid #c9a0a0;
+  color: #e8e6e3;
+}
+
+.dark h2 {
+  border-left: 4px solid #c9a0a0;
+}
+
+.dark .card {
+  background-color: #1f1f1f;
+  border-color: #4a3b3b;
+}
+
+.dark .card:hover {
+  box-shadow: 0 8px 20px #000000;
+}
+
+.dark .tech-tag {
+  background-color: #4a3b3b;
+  color: #f0dfdd;
+}
+
+.dark .list-group-item {
+  background-color: #1f1f1f;
+  border-color: #4a3b3b;
+  color: #e8e6e3;
+}
+
+.dark .btn-main {
+  background-color: #e8e6e3;
+  color: #1f1f1f;
+}
+
+.dark .btn-line {
+  border-color: #e8e6e3;
+  color: #e8e6e3;
+}
+
+.dark .btn-main:hover,
+.dark .btn-line:hover {
+  background-color: #5c4444;
+  border-color: #5c4444;
+  color: #ffffff;
+}
+
+.dark .status-bar {
+  background-color: #5c4444;
 }
 
 /* === 響應式：由大到小 === */
@@ -177,22 +215,22 @@ section h2 {
   }
 
   section {
-    padding: 1.5rem;
+    padding: 24px;
   }
 }
 
 /* 手機：575px 以下 */
 @media (max-width: 575px) {
   .nav-tabs .nav-link {
-    padding: 0.5rem;
-    font-size: 0.8rem;
+    padding: 8px;
+    font-size: 13px;
   }
 
   section {
-    padding: 1.5rem 1rem;
+    padding: 24px 16px;
   }
 
   section h2 {
-    font-size: 1.5rem;
+    font-size: 24px;
   }
 }

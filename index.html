@@ -35,7 +35,9 @@
         <p>
           我誤打誤撞走進前端課，後來發現自己更喜歡的，是用 AI 打造個人工作流。
         </p>
-        <p>現在我一邊上課，一邊參加工作坊，把學到的東西用在自己的工作流裡。</p>
+        <p id="p-text">
+          我本身是腦麻患者，想用 AI 開發自己的產品，例如可以在編輯器上使用的語音轉文字工具，減少手打的負擔。我也在學習自媒體行銷，分享自己的開發生活。
+        </p>
         <p>未來我想做出自己的產品，並在 Threads 和 IG 上分享給更多人。</p>
 
         <h2 class="mt-5">學習歷程</h2>
@@ -76,6 +78,12 @@
                   <span class="badge tech-tag">Render</span>
                 </p>
                 <p class="card-text">展示版資料皆為虛構。</p>
+                <button id="detail-btn" class="btn btn-line btn-sm mb-3" type="button">看詳細</button>
+                <div id="detail" class="d-none">
+                  <p>遇到的問題：原本的系統每點一次就跳到不同分頁，登錄時要一直來回切換。</p>
+                  <p>解決方式：把需要的資料整合在同一頁，整理好就能直接複製貼回系統。</p>
+                </div>
+                <br />
                 <a
                   class="btn btn-main"
                   href="./volunteer-demo/index.html"
@@ -114,10 +122,9 @@
       <span>mico-portfolio</span>
       <span class="ms-auto d-none d-md-inline">UTF-8</span>
       <span class="d-none d-md-inline">HTML</span>
-      <label class="theme-switch ms-auto ms-md-0">
-        <input id="dark-mode" type="checkbox" />
+      <button id="theme-btn" class="btn btn-sm text-white ms-auto ms-md-0" type="button">
         深色模式
-      </label>
+      </button>
     </footer>
 
     <script
@@ -125,6 +132,6 @@
       integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ"
       crossorigin="anonymous"
     ></script>
-    <script src="./main.js" defer></script>
+    <script src="./main.js"></script>
   </body>
 </html>
